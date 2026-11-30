@@ -127,3 +127,37 @@ section>h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:va
 .empty{padding:28px;text-align:center;color:var(--muted)}
 .site-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
 .site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* about / projects additions */
+.hero h1 .en{font-size:18px;font-weight:500;color:var(--muted);margin-left:6px;letter-spacing:0}
+.hero .role{margin:6px 0 10px;color:var(--accent);font-weight:600;font-size:15px}
+.hero .tagline{font-size:16px;line-height:1.7;margin:0 0 18px;color:var(--text)}
+.prose p{margin:0 0 10px}.prose ul{margin:0;padding-left:20px}.prose li{margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.h3{margin:0 0 8px;font-size:17px}
+.grid2 .card p{font-size:15px;margin:0 0 12px}
+.timeline .what>span:only-child{color:var(--text)}
+.project{scroll-margin-top:80px}
+.proj-meta{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.project .lead{margin:10px 0 0;color:var(--muted)}
+.project dd ul{margin:0;padding-left:18px}.project dd li{margin:3px 0}
+.project code{font-size:.88em;background:var(--chip);padding:1px 5px;border-radius:4px}
+.shot{margin:0}.shot img{width:100%;height:auto;max-height:380px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shot.inline{margin-bottom:8px;background:#fff;border-radius:10px}
+.note-s{font-size:13px;color:var(--muted);margin:8px 0 0}
+.more{margin:0}
+.minis{list-style:none;margin:0;padding:8px 24px}
+.minis li{display:grid;grid-template-columns:260px 1fr auto;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.minis li:first-child{border-top:0}
+.minis .stackline{color:var(--muted);font-size:13px;text-align:right}
+@media (max-width:760px){.minis li{grid-template-columns:1fr}.minis .stackline{text-align:left}}
+
+/* books quotes */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 8px}
+@media (max-width:640px){.quotes{grid-template-columns:1fr}}
+.quotes blockquote{margin:0;padding:18px 20px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0}
+.quotes p{margin:0 0 8px;font-size:15.5px;line-height:1.65}
+.quotes cite{font-style:normal;font-size:13px;color:var(--muted)}
+.shot.inline img{max-height:none;object-fit:contain}

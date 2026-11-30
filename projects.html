@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects · jeonify</title>
-<meta name="description" content="대표 연구·개발 프로젝트 — 문제 정의, 접근법, 결과">
+<title>Projects · 이종헌</title>
+<meta name="description" content="ScenePlan, SmartChain 등 대표 프로젝트 — 문제 정의, 접근법, 결과">
 <link rel="alternate" type="application/rss+xml" title="Tech Blog (Velog)" href="https://v2.velog.io/rss/@lee_project">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css">
@@ -13,7 +13,7 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">jeonify</a>
+    <a class="brand" href="index.html">이종헌</a>
     <nav class="nav" aria-label="주 메뉴">
       <a href="index.html">About</a>
       <a href="projects.html">Projects</a>
@@ -26,32 +26,35 @@
 <main class="wrap">
 <div class="page-head">
   <h1>Projects</h1>
-  <p>연구실 과제는 대외비(코드·원본 데이터·기업명)를 제외하고, 문제 정의와 접근법, 개선 폭 중심으로 정리했습니다.</p>
+  <p>문제를 어떻게 정의했고, AI에 어떤 역할을 맡겼고, 무엇을 검증했는지를 중심으로 정리했습니다.</p>
 </div>
-<article class="card project">
-  <h3><span class="todo">프로젝트 1 — 기술적 목표로 쓴 제목 (예: 로봇 행동 전 상황 판단을 위한 멀티모달 태스크 플래너)</span></h3>
-  <dl class="kv">
-    <dt>Problem</dt><dd><span class="todo">기존 방식의 한계</span></dd>
-    <dt>Approach</dt><dd><span class="todo">선택한 모델링·전처리 접근과 그 이유</span></dd>
-    <dt>Architecture</dt><dd><div class="diagram"><span class="todo">파이프라인 구조도 이미지 — assets/projects/ 에 넣고 &lt;img&gt;로 교체</span></div></dd>
-    <dt>Key Results</dt><dd><div class="metrics"><div class="metric"><b><span class="todo">+X.X%</span></b><span><span class="todo">베이스라인 대비 지표</span></span></div><div class="metric"><b><span class="todo">X.X×</span></b><span><span class="todo">추론 속도</span></span></div></div></dd>
-    <dt>Demo</dt><dd><span class="todo">Gradio / Streamlit 데모 링크 (선택)</span> · 관련 글: <a href="https://velog.io/@lee_project/posts" target="_blank" rel="noopener">Velog</a></dd>
-  </dl>
+<article class="card project" id="sceneplan">
+  <div><p class="proj-meta">개인 프로젝트 · 2026.04 · Python · PyTorch · MuJoCo · robosuite</p><h3>ScenePlan — 실행 전 실패를 검출하는 Scene-aware 로봇 작업 계획</h3><p class="lead">언어 지시로 만든 로봇 작업 계획이 의미상으로는 맞아도, 실제 장면 상태와 로봇 base pose 조건에서는 실행할 수 없을 수 있다는 문제를 다뤘습니다.</p></div>
+  <figure class="shot"><img src="assets/projects/sceneplan.jpg" alt="robosuite PickPlace 환경 (Franka Panda)" loading="lazy"><figcaption>robosuite PickPlace 환경 (Franka Panda)</figcaption></figure>
+  <dl class="kv"><dt>Problem</dt><dd>"서랍 안의 빨간 컵을 테이블 위에 올려줘"는 단순 planner에선 <code>PICK cup → PLACE table</code>이 되지만, 실제로는 컵이 <em>닫힌 서랍</em> 안에 있고 현재 base pose에선 팔이 waypoint까지 닿지 않습니다. 계획 생성과 실행 가능성 검증을 분리해야 합니다.</dd><dt>Approach</dt><dd><ul><li>한국어 rule-based parser → raw task plan (planner는 hidden precondition을 숨기지 않고 verifier로 넘김)</li><li>symbolic scene + 3D geometry를 함께 담는 scene schema 설계, step을 handle/grasp/place waypoint로 바꾸는 Skill Path layer 추가</li><li><strong>Symbolic verifier</strong>: 닫힌 서랍 속 물체 pick 탐지 → <code>OPEN drawer</code> 삽입</li><li><strong>Reachability verifier</strong>: base–waypoint 거리 &gt; arm reach(0.65) → 다른 base pose 후보 탐색 후 재검증</li><li>robosuite PickPlace(Franka Panda)에서 scripted expert로 시연 수집 → HDF5 → PyTorch MLP Behavior Cloning 학습·평가</li></ul></dd><dt>Key Results</dt><dd><div class="metrics"><div class="metric"><b>2종</b><span>failure 실행 전 검출·수리</span></div><div class="metric"><b>18 / 18</b><span>pytest 통과</span></div><div class="metric"><b>60K</b><span>steps (200 episodes)</span></div><div class="metric"><b>212 → 7</b><span>BC MLP · 122K params</span></div></div></dd><dt>Learned</dt><dd>"무엇을 할지"와 "지금 조건에서 가능한지"를 분리해야 디버깅과 확장이 쉬워집니다. 모델 성능보다 데이터 포맷·차원 정합성·평가 스크립트까지 이어지는 실험 파이프라인을 먼저 고정하는 것이 중요했습니다.</dd><dt>Next</dt><dd>RGB-D 기반 vision policy, success rate·failure type 로그 기반 정량 평가, IK·collision checking, Diffusion Policy / RL, Isaac Lab 이식</dd></dl><p class="more"><a href="https://app.notion.com/p/356c8182fdea80a0859dff850cac3f63" target="_blank" rel="noopener">Notion에서 자세히 보기 →</a></p>
 </article>
-<article class="card project">
-  <h3><span class="todo">프로젝트 2 — 제목</span></h3>
-  <dl class="kv">
-    <dt>Problem</dt><dd><span class="todo">기존 방식의 한계</span></dd>
-    <dt>Approach</dt><dd><span class="todo">접근법</span></dd>
-    <dt>Architecture</dt><dd><div class="diagram"><span class="todo">파이프라인 구조도 이미지 — assets/projects/ 에 넣고 &lt;img&gt;로 교체</span></div></dd>
-    <dt>Key Results</dt><dd><div class="metrics"><div class="metric"><b><span class="todo">+X.X%</span></b><span><span class="todo">지표</span></span></div><div class="metric"><b><span class="todo">−XX%</span></b><span><span class="todo">메모리 / 지연</span></span></div></div></dd>
-    <dt>Demo</dt><dd><span class="todo">데모 링크 (선택)</span></dd>
-  </dl>
+<article class="card project" id="smartchain">
+  <div><p class="proj-meta">팀 프로젝트 (7명) · PM · 2025.12 – 2026.03 · 🏆 KT AIVLE School Big Project 최우수상</p><h3>SmartChain — 근거 기반 AI 협력사 리스크 관리 플랫폼</h3><p class="lead">협력사 증빙 관리를 "보고서 생성"이 아니라 제출 → 검증 → 보완요청 → 재제출이 반복되는 <strong>운영 병목</strong>으로 다시 정의하고, 고위험부터 빠르게 조치하도록 재설계한 플랫폼입니다.</p></div>
+  
+  <dl class="kv"><dt>Problem</dt><dd>규제·감사 부담으로 안전보건·컴플라이언스·ESG 증빙이 늘어나 사람이 전수 검토할 수 없고, 그 결과 리스크 누락이 구조적으로 생깁니다. 필요한 건 "우선순위 기반 검증"이었습니다.</dd><dt>Approach</dt><dd><ul><li><strong>판정은 룰, 설명은 LLM</strong>: 도메인별 Required/Optional/Cross 슬롯으로 검증 기준을 시스템화하고 AI 역할을 제한</li><li>문서-이미지 교차검증: Clova OCR 텍스트 + YOLO26n 인원 탐지로 "참석 명단 ↔ 현장 사진" 정합성 확인</li><li>NEED_FIX(파일 문제) / NEED_CLARIFY(내용 문제) 분리와 슬롯별 보완요청 문구 자동 생성으로 재제출 왕복 감소</li><li>텍스트/스캔 PDF 품질 기반 파싱·OCR 자동 분기로 OCR 비용과 실패율 감소</li><li>외부 언론 리스크: GDELT·RSS 수집, 부정 기사만 점수화, timeout/예외 격리</li></ul></dd><dt>Architecture</dt><dd><figure class="shot inline"><img src="assets/projects/smartchain-arch.jpg" alt="SmartChain 아키텍처" loading="lazy"></figure>React · Spring Boot · FastAPI(AI) · Azure PostgreSQL · Azure Container Apps</dd><dt>Key Results</dt><dd><div class="metrics"><div class="metric"><b>−50.6%</b><span>인원수 MAE (8.94 → 4.42)</span></div><div class="metric"><b>80.2%</b><span>Count Acc (+20.1%p)</span></div><div class="metric"><b>×2.5</b><span>Exact Match (12 → 30%)</span></div><div class="metric"><b>최우수상</b><span>KT AIVLE Big Project</span></div></div><p class="note-s">YOLO26n few-shot (CrowdHuman 200/50장) 기준. 같은 과제에서 GPT-5.1은 과대 예측 경향(RMSE 36.53)을 보였습니다.</p></dd><dt>My Role</dt><dd>PM으로 "ESG 보고서 생성" → "운영형 검증 플랫폼" 피벗 주도, 요구사항·ERD·API 스키마를 팀 공통 기준으로 고정, FastAPI 기반 AI 메인 파이프라인(업로드 → 추출/OCR → 룰 검증 → 보완요청/요약) E2E 구축, Azure ACA 배포·장애 대응</dd><dt>Learned</dt><dd>스키마(계약) 고정이 곧 협업 속도였습니다. 트러블슈팅은 감이 아니라 재현 가능한 최소 단위(health → 단건 요청 → 로그 → 원인 라인)로 쪼개야 하고, 운영에서는 기능보다 연결부(포트·Ingress·환경변수)가 더 자주 장애를 만든다는 것을 배웠습니다.</dd></dl><p class="more"><a href="https://app.notion.com/p/351c8182fdea810c9816e5cc88b71170" target="_blank" rel="noopener">Notion에서 자세히 보기 →</a></p>
 </article>
+<article class="card project" id="worldjob">
+  <div><p class="proj-meta">진행 중 · 2025.03 – · Next.js · NestJS · FastAPI · PostgreSQL · LangGraph</p><h3>온 세상이 취업 — AI 자소서 피드백 · 면접 연습 플랫폼</h3><p class="lead">자기소개서 피드백, AI 면접 연습, 게시판, 자료실을 하나로 묶어 취업 준비를 반복해서 개선할 수 있게 하는 서비스입니다. 1학기 작품을 "운영" 중심으로 다시 설계하고 구현하고 있습니다.</p></div>
+  
+  <dl class="kv"><dt>Problem</dt><dd>첨삭·면접 피드백은 비싸거나 일괄적이고, 같은 문서를 회사·직무별로 반복 개선하기 어렵습니다. 일회성 AI 호출이 아니라 결과를 저장하고 다시 볼 수 있는 구조가 필요했습니다.</dd><dt>Approach</dt><dd><ul><li>자소서 AI는 단일 평가 파이프라인, 면접 AI는 상태 기반 멀티스텝 세션(최대 10문항, 질문당 꼬리질문 최대 2회)으로 분리</li><li>문서 충분도에 따라 AI 기능 범위 결정 (JD+문서 / JD만 / 부족)</li><li>Vision은 감정 분석 대신 얼굴 유지율·정면 응시 같은 <strong>설명 가능한 비언어 지표</strong>만 보조로 반영</li><li>STT 실패 시 2회 재업로드 후 텍스트 fallback, 영상·raw transcript는 임시 저장 후 삭제하고 결과물만 저장</li><li>FastAPI는 외부에 직접 공개하지 않고 NestJS를 통해서만 호출</li></ul></dd><dt>Status</dt><dd>게시판·자료실 구현 완료. 공고 분석·리포트 생성·세션 진행·STT fallback·임시 데이터 10분 내 삭제를 MVP 검증 항목으로 정의해 테스트를 설계하고 있습니다.</dd><dt>Learned</dt><dd>AI 기능도 결국 운영 규칙, 데이터 정책, 사용자 경험 위에서 설계해야 합니다. 무엇을 저장하고 버릴지, 어디서 꼬리질문을 할지 정해야 서비스가 됩니다.</dd></dl><p class="more"><a href="https://app.notion.com/p/351c8182fdea81f8822de808e36f707e" target="_blank" rel="noopener">Notion에서 자세히 보기 →</a></p>
+</article>
+<section>
+  <h2>Mini Projects</h2>
+  <ul class="card minis"><li><div><strong>AI 강사 Agent</strong> <span class="muted">· 팀 · 2025.11</span></div><span>PPT로 강의 영상을 빠르게 만드는 서비스</span><span class="stackline">LangGraph · arXiv API · SerpAPI · PyMuPDF</span></li><li><div><strong>AI 면접관 Agent</strong> <span class="muted">· 팀 · 2025.10</span></div><span>AI 면접 도우미 구축</span><span class="stackline">LangGraph · OpenAI API · Gradio</span></li><li><div><strong>모두의 서재</strong> <span class="muted">· 팀 · 조장/PM · 2025.12</span></div><span>창작 글을 관리·공유하고 AI가 표지 이미지를 생성하는 플랫폼</span><span class="stackline">React · Spring · OpenAI API · AWS</span></li><li><div><strong>속성 기반 감성 분석</strong> <span class="muted">· 팀 · 조장 · 2025.10</span></div><span>리뷰의 속성별 긍정/부정 분류</span><span class="stackline">scikit-learn</span></li><li><div><strong>스마트폰 센서 행동 인식</strong> <span class="muted">· 팀 · 조장 · 2025.10</span></div><span>센서 데이터 기반 행동 분류</span><span class="stackline">scikit-learn</span></li><li><div><strong>미세먼지 농도 예측</strong> <span class="muted">· 팀 · 조장 · 2025.10</span></div><span>공공데이터 기반 예측</span><span class="stackline">Python · Matplotlib</span></li><li><div><strong>영화 리뷰 감정 분석</strong> <span class="muted">· 개인 · 2025.05</span></div><span>CNN · LSTM · Transformer 비교, 정확도 93% 이상</span><span class="stackline">PyTorch · HF Transformers</span></li><li><div><strong>PathFinder</strong> <span class="muted">· 개인 · 2025.07</span></div><span>질문 기반 성향 분석 직업 추천</span><span class="stackline">OpenAI API</span></li><li><div><strong>축구화 티어 웹</strong> <span class="muted">· 팀 · 2025.05</span></div><span>카테고리별 리뷰 기반 순위·평점</span><span class="stackline">Spring Boot</span></li></ul>
+</section>
+<section>
+  <h2>Idea Proposals</h2>
+  <div class="card prose"><p class="muted" style="margin-top:0">KT AIVLE School에서 산업별 문제를 Agent 서비스로 풀어 보는 비즈니스 모델 제안서를 썼습니다.</p><ul><li>소상공인 결제 흐름 기반 대출 심사 보조 · 연체 리스크 조기경보 Agent</li><li>외부 시장 신호 기반 HBM 수급 리스크 조기경보 · 발주 대응 자동화 Agent</li><li>임상 데이터 · 인허가 문서 통합 관리 Workflow Agent</li><li>위성 · 뉴스 기반 해외 거점 이상징후 감지 Multi-Agent</li><li>유통 매장 입지 최적화 · 폐업 예측 Multi-Agent (Where is market)</li><li>ESG 종합 관리 시스템 ESG Keeper (팀)</li><li>AI 하천 홍수 예측 · 이중화 경보 시스템 (팀, 조장)</li></ul></div>
+</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>© <span id="year">2026</span> jeonify</span>
+    <span>© <span id="year">2026</span> Lee Jongheon</span>
     <span><a href="https://github.com/jjongjjongR">GitHub</a> · <a href="https://velog.io/@lee_project/posts">Velog</a> · <a href="https://app.notion.com/p/CV-351c8182fdea8091b04cd48e0f418291">CV</a></span>
   </div>
 </footer>
