@@ -6,19 +6,21 @@ const USER = process.env.VELOG_USER || "lee_project";
 const FEED = `https://v2.velog.io/rss/@${USER}`;
 const OUT = new URL("../data/posts.json", import.meta.url);
 
-// 제목 키워드 -> 태그 (Velog RSS에는 태그가 없어서 추론)
+// 제목 키워드 -> 태그 (Velog RSS에는 태그가 없어서 추론). 위에서부터 먼저 맞는 규칙 적용
 const RULES = [
   ["Project", /^\s*프로젝트/],
   ["Troubleshooting", /트러블|OOM|에러|오류|디버깅|병목|해결기/i],
   ["Experiment", /실험|벤치마크|benchmark|비교|튜닝/i],
+  ["etc", /출시|발표|뉴스|소식|후기/],
   ["Paper", /논문|paper|리뷰|review|arxiv|Attention Is All|:\s*.+\?\s*$/i],
+  ["Study", /개념|원리|딥다이브|study|공부|정리/i],
 ];
 // data/tag-overrides.json: { "제목에 포함된 문구": "Paper" } — 자동 추론이 틀릴 때 수동 지정
 let overrides = {};
 try { overrides = JSON.parse(await readFile(new URL("../data/tag-overrides.json", import.meta.url), "utf8")); } catch {}
 const tagOf = (title) =>
   Object.entries(overrides).find(([k]) => title.includes(k))?.[1] ||
-  (RULES.find(([, re]) => re.test(title)) || ["Study"])[0];
+  (RULES.find(([, re]) => re.test(title)) || ["etc"])[0];  // 어디에도 안 맞으면 etc
 
 const decode = (s) =>
   s.replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">")

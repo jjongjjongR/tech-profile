@@ -1,10 +1,10 @@
-name: Sync Velog RSS & Deploy
+name: Sync Velog & Books, Deploy
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 */6 * * *"   # 6시간마다 Velog RSS 확인
+    - cron: "0 */6 * * *"   # 6시간마다 Velog RSS · 네이버 책읽기 확인
   workflow_dispatch:
 
 permissions:
@@ -27,17 +27,21 @@ jobs:
       - name: Fetch Velog RSS -> data/posts.json
         # RSS가 일시적으로 실패해도 기존 posts.json으로 배포는 계속
         run: node scripts/fetch-velog.mjs || echo "::warning::Velog RSS fetch failed; keeping existing posts.json"
-      - name: Commit updated posts
+      - name: Fetch Naver blog '책읽기' -> data/books.json
+        run: node scripts/fetch-naver-books.mjs || echo "::warning::Naver fetch failed; keeping existing books.json"
+      - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # 동기화 시각만 바뀐 경우는 커밋하지 않음
-          if git diff --quiet -I'"updated"' -- data/posts.json; then
-            git checkout -- data/posts.json
-            echo "no new posts"
+          # 동기화 시각("updated")만 바뀐 파일은 되돌리고, 내용이 바뀐 파일만 커밋
+          for f in data/posts.json data/books.json; do
+            if git diff --quiet -I'"updated"' -- "$f"; then git checkout -- "$f"; fi
+          done
+          if git diff --quiet; then
+            echo "no changes"
           else
-            git add data/posts.json
-            git commit -m "chore: sync Velog posts [skip ci]"
+            git add data/
+            git commit -m "chore: sync Velog posts & books [skip ci]"
             git push
           fi
       - uses: actions/configure-pages@v5

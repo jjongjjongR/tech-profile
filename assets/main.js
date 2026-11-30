@@ -51,7 +51,7 @@ document.querySelectorAll("[data-posts]").forEach(async (box) => {
     };
     if ("filters" in box.dataset) {
       const counts = posts.reduce((m, p) => ((m[p.tag] = (m[p.tag] || 0) + 1), m), {});
-      const order = ["Paper", "Project", "Troubleshooting", "Experiment", "Study"].filter((t) => counts[t]);
+      const order = ["Paper", "Project", "Troubleshooting", "Experiment", "Study", "etc"].filter((t) => counts[t]);
       const bar = el("div", { class: "filters", role: "group", "aria-label": "태그 필터" });
       const mk = (label, tag, n) => {
         const b = el("button", { type: "button", "aria-pressed": String(!tag) }, label, el("span", {}, String(n)));
@@ -67,5 +67,38 @@ document.querySelectorAll("[data-posts]").forEach(async (box) => {
     if (stamp && updated) stamp.textContent = fmtDate(updated);
   } catch (e) {
     box.append(el("div", { class: "card empty" }, "글을 불러오지 못했습니다. ", el("a", { href: "https://velog.io/@lee_project/posts" }, "Velog에서 보기 →")));
+  }
+});
+
+// Books: data/books.json (네이버 블로그 '책읽기' 동기화) 을 연도별로 렌더링
+document.querySelectorAll("[data-books]").forEach(async (box) => {
+  try {
+    const res = await fetch("data/books.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    const { books } = await res.json();
+    const byYear = books.reduce((m, b) => ((m[b.year] ||= []).push(b), m), {});
+    const years = Object.keys(byYear).sort((a, b) => b - a);
+
+    const jump = el("nav", { class: "year-nav", "aria-label": "연도 이동" },
+      el("span", { class: "muted" }, `총 ${books.length}권`),
+      ...years.map((y) => el("a", { href: `#y${y}` }, `${y}`, el("span", {}, String(byYear[y].length)))));
+    box.append(jump);
+
+    for (const y of years) {
+      const grid = el("div", { class: "books" }, ...byYear[y].map((b) => {
+        const by = [b.author, b.translator && `${b.translator} 옮김`].filter(Boolean).join(" · ");
+        return el("a", { class: "card book", href: b.link, target: "_blank", rel: "noopener" },
+          b.thumbnail ? el("img", { src: b.thumbnail, alt: "", loading: "lazy", referrerpolicy: "no-referrer-when-downgrade" }) : null,
+          el("div", { class: "book-body" },
+            el("h3", {}, b.title, b.reread ? el("span", { class: "tag reread" }, `${b.reread}회독`) : null),
+            el("p", { class: "by" }, by),
+            el("p", { class: "note" }, b.note),
+            el("p", { class: "book-meta" }, b.period ? `${b.period}` : new Date(b.date).toLocaleDateString("ko-KR"), el("span", {}, "블로그 글 →"))));
+      }));
+      box.append(el("section", { id: `y${y}`, class: "year" },
+        el("h2", {}, `${y}`, el("span", { class: "muted" }, ` · ${byYear[y].length}권`)), grid));
+    }
+  } catch (e) {
+    box.append(el("div", { class: "card empty" }, "독서 기록을 불러오지 못했습니다. ", el("a", { href: "https://blog.naver.com/sx0123" }, "블로그에서 보기 →")));
   }
 });

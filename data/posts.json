@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T02:17:43.750Z",
+  "updated": "2026-11-30T03:05:09.730Z",
   "user": "lee_project",
   "posts": [
     {
@@ -46,7 +46,7 @@
       "title": "GPT-5.5 발표 정리: 더 똑똑해진 모델보다 중요한 건 '끝까지 일하는 AI'다",
       "link": "https://velog.io/@lee_project/GPT-5.5-%EB%B0%9C%ED%91%9C-%EC%A0%95%EB%A6%AC-%EB%8D%94-%EB%98%91%EB%98%91%ED%95%B4%EC%A7%84-%EB%AA%A8%EB%8D%B8%EB%B3%B4%EB%8B%A4-%EC%A4%91%EC%9A%94%ED%95%9C-%EA%B1%B4-%EB%81%9D%EA%B9%8C%EC%A7%80-%EC%9D%BC%ED%95%98%EB%8A%94-AI%EB%8B%A4",
       "date": "2026-04-23T23:39:11.000Z",
-      "tag": "Study",
+      "tag": "etc",
       "thumbnail": "https://velog.velcdn.com/images/lee_project/post/d1d83c27-4640-4d66-b972-c6e76e43651e/image.png",
       "excerpt": "OpenAI가 2시간 전에 GPT-5.5를 공개했다. 이번 발표를 한 줄로 정리하면 이렇다. GPT-5.5는 단순히 답변을 더 잘하는 모델이라기보다, 복잡한 일을 이해하고, 도구를 쓰고, 스스로 확인하면서 끝까지 수행하는 능력이 강화된 모델이다. 기존 모델들이 “질문에 답하는 AI”에 가까웠다면, GPT-5.5는 “일을…"
     },
@@ -62,7 +62,7 @@
       "title": "OpenVLA: 오픈소스 VLA는 로봇 연구의 출발선을 어떻게 바꿨을까? with. toy-project 연결",
       "link": "https://velog.io/@lee_project/OpenVLA-%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4-VLA%EB%8A%94-%EB%A1%9C%EB%B4%87-%EC%97%B0%EA%B5%AC%EC%9D%98-%EC%B6%9C%EB%B0%9C%EC%84%A0%EC%9D%84-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%B0%94%EA%BF%A8%EC%9D%84%EA%B9%8C-with.-toy-project-%EC%97%B0%EA%B2%B0",
       "date": "2026-04-18T10:16:28.000Z",
-      "tag": "Study",
+      "tag": "Paper",
       "thumbnail": "https://velog.velcdn.com/images/lee_project/post/bea242fd-e0a0-434b-b3ae-b7f75973aa44/image.png",
       "excerpt": "OpenVLA는 이미지와 자연어 명령을 입력받아 로봇의 행동을 출력하는 7B 규모의 오픈소스 Vision-Language-Action 모델 입니다. 한 줄 요약 OpenVLA는 이미지를 보고, 자연어 명령을 이해한 뒤, 로봇이 실행할 7차원 행동을 출력하는 오픈소스 VLA 모델이다. 조금 더 쉽게 말하면 이렇다. 기존에는…"
     },
@@ -102,7 +102,7 @@
       "title": "GPT 5.4 출시! : 260305",
       "link": "https://velog.io/@lee_project/GPT-5.4-%EC%B6%9C%EC%8B%9C-260305",
       "date": "2026-03-14T09:03:08.000Z",
-      "tag": "Study",
+      "tag": "etc",
       "thumbnail": "https://velog.velcdn.com/images/lee_project/post/021d0b77-cc6a-4b92-b3ce-ba2ec2ce41f4/image.png",
       "excerpt": "※ 해당 내용은 2026. 3. 7. 12:13에 Naver Blog에 작성했던 내용을 velog로 옮겨온 글입니다. 엊그제 GPT를 켰는데, 낯선 숫자가 보였다 GPT-5.4는 뭐가 달라졌을까 엊그제도 어김없이 GPT를 켰다. 그런데 낯선 숫자가 눈에 들어왔다. GPT-5.4 그래서 바로 찾아봤다. 결론부터 말하면, 이…"
     },
