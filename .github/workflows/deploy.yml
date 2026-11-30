@@ -1,0 +1,56 @@
+name: Sync Velog RSS & Deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 */6 * * *"   # 6시간마다 Velog RSS 확인
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch Velog RSS -> data/posts.json
+        # RSS가 일시적으로 실패해도 기존 posts.json으로 배포는 계속
+        run: node scripts/fetch-velog.mjs || echo "::warning::Velog RSS fetch failed; keeping existing posts.json"
+      - name: Commit updated posts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 동기화 시각만 바뀐 경우는 커밋하지 않음
+          if git diff --quiet -I'"updated"' -- data/posts.json; then
+            git checkout -- data/posts.json
+            echo "no new posts"
+          else
+            git add data/posts.json
+            git commit -m "chore: sync Velog posts [skip ci]"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
