@@ -164,3 +164,6 @@ section>h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:va
 .brand{letter-spacing:.06em}
 .avatar{width:132px;height:132px;object-position:50% 22%;background:#fff}
 @media (max-width:640px){.avatar{width:96px;height:96px}}
+.hero{align-items:start}
+.avatar{width:140px;height:180px;border-radius:14px;object-fit:cover;object-position:50% 30%}
+@media (max-width:640px){.avatar{width:112px;height:144px}}
