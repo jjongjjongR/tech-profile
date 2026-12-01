@@ -133,7 +133,7 @@ document.querySelectorAll("[data-etc]").forEach(async (box) => {
     for (const y of years) {
       const list = el("div", { class: "etc-list" }, ...byYear[y].map((x) =>
         el("article", { class: "card etc-item", "data-type": x.type },
-          x.image ? el("img", { class: "etc-cover", src: x.image, alt: `${x.title} 커버`, loading: "lazy" }) : null,
+          x.image ? el("img", { class: "etc-cover", src: x.image, alt: `${x.title.split(" - ").pop()} 커버`, loading: "lazy" }) : null,
           el("div", { class: "etc-body" },
             el("div", { class: "meta" }, el("span", { class: "tag" }, x.type), el("time", { datetime: x.date }, fmt(x.date))),
             el("h3", {}, x.title),
