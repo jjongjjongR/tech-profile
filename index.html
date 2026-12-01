@@ -32,6 +32,7 @@
   <div>
     <h1>이종헌 <span class="en">Lee Jongheon</span></h1>
     <p class="affil">M.S. Student, Hanyang University</p>
+    <p class="role">World Model · Agentic AI · VLA</p>
     <p class="tagline">AI 서비스에서 LLM·Vision·Agent를 실무 흐름에 맞게 배치하고, 생성된 판단을 근거와 상태로 검증하는 구조를 설계해 왔습니다. 지금은 <strong>행동에 따라 미래 관측이 어떻게 바뀔지 예측하는 World Model</strong>을 로봇 정책 학습에 결합해, 적은 실제 데이터로도 시뮬레이션에서 학습한 정책이 실제 로봇에서 작동하게 만드는 문제에 집중하고 있습니다.</p>
     <div class="btns">
       <a class="btn primary" href="https://app.notion.com/p/CV-351c8182fdea8091b04cd48e0f418291" target="_blank" rel="noopener">CV 보기 (Notion)</a>
@@ -43,22 +44,12 @@
 </div>
 
 <section>
-  <h2>Research Interests</h2>
-  <ul class="chips">
-    <li class="chip on">World Model</li>
-    <li class="chip on">Agentic AI</li>
-    <li class="chip on">VLA</li>
-  </ul>
-</section>
-
-<section>
   <h2>Introduction</h2>
   <div class="card prose">
     <p><strong>AI와 로봇의 역할을 문제 흐름 안에서 분리하고, 실패 조건을 구조화해 검증 가능한 시스템으로 연결하는 것</strong>이 저의 강점입니다.</p>
     <ul>
-      <li>한양대학교 UNICON LAB 하계 인턴에서 팀장으로 <strong>AG-CoNav</strong>를 이끌었습니다. 드론·4륜·4족 이종 로봇 3대가 공중 사전 매핑 → 로봇별 주행성 지도 분리 → 지상 자율주행 → 지도 융합을 <em>하나의 실행</em>으로 수행하도록 통합했고, 71회 교차 실험으로 드론 운용 조건을 정하면서 "좋은 지도"의 기준을 커버리지에서 로봇이 실제로 이어서 갈 수 있는 <em>연결성</em>으로 다시 정의했습니다.</li>
+      <li><strong>AG-CoNav</strong>에서 드론·4륜·4족 이종 로봇 3대가 공중 사전 매핑 → 로봇별 주행성 지도 분리 → 지상 자율주행 → 지도 융합을 <em>하나의 실행</em>으로 수행하도록 통합했습니다. 가장 크게 배운 것은 <strong>실험에서는 평가 지표가 결론을 정한다</strong>는 점입니다. "좋은 지도"를 커버리지 → 셀당 점 밀도(λ) → 오판정 비율(FN) → 로봇 크기를 고려한 연결성으로 다시 정의해 가는 긴 과정에서, 지표를 바꿀 때마다 설명되지 않던 주행 실패가 하나씩 설명됐습니다.</li>
       <li>KT AIVLE School에서는 OCR·Vision·LLM을 증빙 분석과 위험 신호 추출 흐름에 배치한 리스크 관리 플랫폼을 개발했습니다. AI가 최종 판정자가 아니라, 사람이 검토할 수 있는 <em>근거 기반 판단 보조 도구</em>여야 한다는 점을 경험했습니다.</li>
-      <li>이 경험을 바탕으로 석사과정에서는 OpenArm 로봇팔에서 <strong>행동 조건부 미래 표현 공동학습</strong>이 sim-to-real 성공률을 높이는지, 그리고 미래 예측 오차가 체크포인트 선택 지표로 쓰일 수 있는지를 연구하려 합니다.</li>
     </ul>
   </div>
 </section>
@@ -67,7 +58,7 @@
   <div class="grid2">
     <div class="card">
       <h3 class="h3">Heterogeneous Robot System Integration</h3>
-      <p class="muted">팀장으로 드론·4륜(Husky)·4족(Go2)을 ROS 2·Gazebo에서 하나로 묶었습니다. 577.9 × 481.8 m 도시 환경에서 드론 92.9 km 스캔부터 세 지도 융합까지 <strong>332분 단일 실행, 사람 개입 없이 실패 신호 0건</strong>으로 완주했습니다.</p>
+      <p class="muted">팀장으로 드론·4륜(Husky)·4족(Go2)을 ROS 2·Gazebo에서 하나로 묶었습니다. 577.9 × 481.8 m 도시 환경(성동구)에서 드론 92.9 km 스캔부터 세 지도 융합까지 <strong>332분 단일 실행, 사람 개입 없이 실패 신호 0건</strong>으로 완주했습니다.</p>
       <a href="projects.html#agconav">AG-CoNav →</a>
     </div>
     <div class="card">
@@ -90,7 +81,7 @@
 </section>
 
 <section>
-  <h2>Education &amp; Research</h2>
+  <h2 class="h-icon"><img src="assets/icons/graduation.svg" alt="" width="52" height="52">Education &amp; Research</h2>
   <div class="card">
     <ul class="timeline">
       <li><span class="when">2027.03 –</span><span class="what"><strong>한양대학교 UNICON LAB · 석사과정</strong><span>입학 예정</span></span></li>
@@ -102,7 +93,7 @@
 </section>
 
 <section>
-  <h2>Awards &amp; Certificates</h2>
+  <h2 class="h-icon"><img src="assets/icons/trophy.svg" alt="" width="52" height="52">Awards &amp; Certificates</h2>
   <div class="card">
     <ul class="timeline">
       <li><span class="when">2026.10</span><span class="what"><strong>PAC 2026 (Physical AI Challenge) · HD현대로보틱스 상</strong><span>대구광역시 · 영남일보 · 경북대학교</span></span></li>
