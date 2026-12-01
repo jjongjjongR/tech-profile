@@ -8,6 +8,7 @@ AI 엔지니어 기술 프로필 사이트. GitHub Pages로 배포하고, Velog 
 | Projects | `projects.html` | 문제 → 접근법 → 구조도 → 상대 수치 → 데모 |
 | Tech Blog | `blog.html` | Velog RSS 글 목록 + 태그 필터 |
 | Books | `books.html` | 네이버 블로그 '책읽기'의 독서 기록을 연도별로 정리 |
+| etc. | `etc.html` | 음악 발매·사업·교육 등 개발 외 활동 (`data/etc.json`) |
 
 ## Velog 연동 방식
 Velog RSS(`https://v2.velog.io/rss/@lee_project`)는 브라우저에서 직접 읽을 수 없어서(CORS 차단),
@@ -23,6 +24,11 @@ GitHub Actions가 **6시간마다** RSS를 받아 `data/posts.json`으로 커밋
 
 - 카드의 한 줄 감상(`note`)은 `data/books.json`에서 직접 고치면 됩니다. 이미 있는 책의 `note`는 동기화가 덮어쓰지 않습니다.
 - 새로 올린 글의 `note`는 우선 본문 마지막 문장들로 자동으로 채워지니, 필요하면 다듬어 주세요.
+
+## etc. 탭에 항목 추가
+`data/etc.json`의 `items`에 객체를 하나 추가하면 연도별로 자동 정렬됩니다.
+`type`(Release / Business / Education …), `title`, `subtitle`, `date`(YYYY-MM-DD), `image`, `note`, `links`를 씁니다.
+종류가 2개 이상이 되면 상단에 종류 필터가 자동으로 나타납니다.
 
 ## 내용 채우기
 노란 형광 표시(`<span class="todo">`)가 직접 채울 자리입니다. `grep -n 'class="todo"' *.html`로 찾을 수 있습니다.

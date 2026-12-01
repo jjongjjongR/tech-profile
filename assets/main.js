@@ -102,3 +102,48 @@ document.querySelectorAll("[data-books]").forEach(async (box) => {
     box.append(el("div", { class: "card empty" }, "독서 기록을 불러오지 못했습니다. ", el("a", { href: "https://blog.naver.com/sx0123" }, "블로그에서 보기 →")));
   }
 });
+
+// etc.: data/etc.json 을 연도별로 렌더링 (Release / Business / Education …)
+document.querySelectorAll("[data-etc]").forEach(async (box) => {
+  try {
+    const res = await fetch("data/etc.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    const items = (await res.json()).items.slice().sort((a, b) => b.date.localeCompare(a.date));
+    const types = [...new Set(items.map((x) => x.type))];
+    const byYear = items.reduce((m, x) => ((m[x.date.slice(0, 4)] ||= []).push(x), m), {});
+    const years = Object.keys(byYear).sort((a, b) => b - a);
+    const fmt = (d) => d.replaceAll("-", ".");
+
+    if (types.length > 1) {
+      // 종류가 2개 이상이 되면 필터 표시
+      const bar = el("div", { class: "filters", role: "group", "aria-label": "종류 필터" });
+      const mk = (label, type) => {
+        const b = el("button", { type: "button", "aria-pressed": String(!type) }, label);
+        b.onclick = () => {
+          bar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          box.querySelectorAll(".etc-item").forEach((c) => (c.hidden = !!type && c.dataset.type !== type));
+          box.querySelectorAll(".year").forEach((s) => (s.hidden = ![...s.querySelectorAll(".etc-item")].some((c) => !c.hidden)));
+        };
+        return b;
+      };
+      bar.append(mk("전체", null), ...types.map((t) => mk(t, t)));
+      box.append(bar);
+    }
+
+    for (const y of years) {
+      const list = el("div", { class: "etc-list" }, ...byYear[y].map((x) =>
+        el("article", { class: "card etc-item", "data-type": x.type },
+          x.image ? el("img", { class: "etc-cover", src: x.image, alt: `${x.title} 커버`, loading: "lazy" }) : null,
+          el("div", { class: "etc-body" },
+            el("div", { class: "meta" }, el("span", { class: "tag" }, x.type), el("time", { datetime: x.date }, fmt(x.date))),
+            el("h3", {}, x.title),
+            x.subtitle ? el("p", { class: "by" }, x.subtitle) : null,
+            x.note ? el("p", { class: "note" }, x.note) : null,
+            x.links?.length ? el("div", { class: "etc-links" }, ...x.links.map((l) =>
+              el("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label))) : null))));
+      box.append(el("section", { class: "year", id: `y${y}` }, el("h2", {}, y), list));
+    }
+  } catch (e) {
+    box.append(el("div", { class: "card empty" }, "기록을 불러오지 못했습니다."));
+  }
+});

@@ -1,0 +1,39 @@
+{
+  "_comment": "etc. 탭 데이터. type: Release / Business / Education 등 자유롭게. date는 YYYY-MM-DD. 연도별로 자동 정렬됩니다.",
+  "items": [
+    {
+      "type": "Release",
+      "title": "String",
+      "subtitle": "Single · Notion",
+      "date": "2026-02-02",
+      "image": "assets/etc/string.jpg",
+      "links": [
+        { "label": "Spotify", "url": "https://open.spotify.com/album/2gx6QE53879Ukcahu7Ob8d" },
+        { "label": "Apple Music", "url": "https://music.apple.com/us/album/string-single/1872588224" },
+        { "label": "YouTube Music", "url": "https://music.youtube.com/playlist?list=OLAK5uy_kqXGeHcf334TuOUTZQQfd4EApYRfytONI" },
+        { "label": "Melon", "url": "https://www.melon.com/album/detail.htm?albumId=12828876" },
+        { "label": "Genie", "url": "https://www.genie.co.kr/detail/albumInfo?axnm=87194707" },
+        { "label": "FLO", "url": "https://www.music-flo.com/detail/album/449515599/albumtrack" },
+        { "label": "Bugs", "url": "https://music.bugs.co.kr/album/20787110" },
+        { "label": "VIBE", "url": "https://vibe.naver.com/album/36336035" }
+      ]
+    },
+    {
+      "type": "Release",
+      "title": "#include",
+      "subtitle": "Single · Notion",
+      "date": "2024-05-26",
+      "image": "assets/etc/include.jpg",
+      "links": [
+        { "label": "Spotify", "url": "https://open.spotify.com/album/1oCo5UZo64XWABFoQDusw6" },
+        { "label": "Apple Music", "url": "https://music.apple.com/us/album/include-single/1747661664" },
+        { "label": "YouTube Music", "url": "https://music.youtube.com/playlist?list=OLAK5uy_lZUbtkgkiDuY_pLbEY1Ovi76kzqH0pF4g" },
+        { "label": "Melon", "url": "https://www.melon.com/album/detail.htm?albumId=11497060" },
+        { "label": "Genie", "url": "https://www.genie.co.kr/detail/albumInfo?axnm=85209277" },
+        { "label": "FLO", "url": "https://www.music-flo.com/detail/album/425229306/albumtrack" },
+        { "label": "Bugs", "url": "https://music.bugs.co.kr/album/20645208" },
+        { "label": "VIBE", "url": "https://vibe.naver.com/album/31638492" }
+      ]
+    }
+  ]
+}
