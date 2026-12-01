@@ -176,3 +176,5 @@ section>h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:va
 .src-sub{font-size:13px;color:var(--muted)}
 .src-arrow{color:var(--accent);font-weight:700}
 .page-head .src-link{margin-top:2px}
+.hero .affil{margin:6px 0 0;font-size:15px;font-weight:600;color:var(--text)}
+.hero .affil+.role{margin-top:2px}
