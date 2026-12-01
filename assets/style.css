@@ -178,3 +178,6 @@ section>h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:va
 .page-head .src-link{margin-top:2px}
 .hero .affil{margin:6px 0 0;font-size:15px;font-weight:600;color:var(--text)}
 .hero .affil+.role{margin-top:2px}
+.timeline .what span strong{display:inline}
+.project .kv{grid-template-columns:150px 1fr}
+@media (max-width:640px){.project .kv{grid-template-columns:1fr}}

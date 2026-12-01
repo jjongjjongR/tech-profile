@@ -32,8 +32,7 @@
   <div>
     <h1>이종헌 <span class="en">Lee Jongheon</span></h1>
     <p class="affil">M.S. Student, Hanyang University</p>
-    <p class="role">AI Engineer · World Model · Agentic AI · VLA</p>
-    <p class="tagline">AI 서비스에서 LLM·Vision·Agent를 실무 흐름에 맞게 배치하고, 생성된 판단을 근거와 상태로 검증하는 구조를 설계해 왔습니다. 지금은 VLA agent가 제안한 target·slot·subgoal 후보를 <strong>실행 전에 검증하는 trustworthy decision layer</strong>에 관심을 두고 있습니다.</p>
+    <p class="tagline">AI 서비스에서 LLM·Vision·Agent를 실무 흐름에 맞게 배치하고, 생성된 판단을 근거와 상태로 검증하는 구조를 설계해 왔습니다. 지금은 <strong>행동에 따라 미래 관측이 어떻게 바뀔지 예측하는 World Model</strong>을 로봇 정책 학습에 결합해, 적은 실제 데이터로도 시뮬레이션에서 학습한 정책이 실제 로봇에서 작동하게 만드는 문제에 집중하고 있습니다.</p>
     <div class="btns">
       <a class="btn primary" href="https://app.notion.com/p/CV-351c8182fdea8091b04cd48e0f418291" target="_blank" rel="noopener">CV 보기 (Notion)</a>
       <a class="btn" href="https://github.com/jjongjjongR" target="_blank" rel="noopener">GitHub</a>
@@ -55,10 +54,11 @@
 <section>
   <h2>Introduction</h2>
   <div class="card prose">
-    <p><strong>AI의 역할을 문제 흐름 안에서 분리하고, 실패 조건을 구조화해 구현 가능한 시스템으로 연결하는 것</strong>이 저의 강점입니다.</p>
+    <p><strong>AI와 로봇의 역할을 문제 흐름 안에서 분리하고, 실패 조건을 구조화해 검증 가능한 시스템으로 연결하는 것</strong>이 저의 강점입니다.</p>
     <ul>
-      <li>KT AIVLE School에서 AI 기반 협력사 리스크 관리 플랫폼을 개발하며 OCR·Vision·LLM을 증빙 분석과 위험 신호 추출 흐름에 배치했습니다. AI가 최종 판정자가 아니라, 사람이 검토할 수 있는 <em>근거 기반 판단 보조 도구</em>여야 한다는 점을 경험했습니다.</li>
-      <li>최근에는 ScenePlan에서 한국어 명령을 high-level task plan으로 변환하고, symbolic failure와 reachability failure를 실행 전에 검출하는 구조를 구현했습니다. 이후 robosuite/MuJoCo 기반 Behavior Cloning 파이프라인까지 확장하며, 생성된 plan과 action candidate를 evidence와 state 기준으로 검증하는 문제로 관심을 구체화하고 있습니다.</li>
+      <li>한양대학교 UNICON LAB 하계 인턴에서 팀장으로 <strong>AG-CoNav</strong>를 이끌었습니다. 드론·4륜·4족 이종 로봇 3대가 공중 사전 매핑 → 로봇별 주행성 지도 분리 → 지상 자율주행 → 지도 융합을 <em>하나의 실행</em>으로 수행하도록 통합했고, 71회 교차 실험으로 드론 운용 조건을 정하면서 "좋은 지도"의 기준을 커버리지에서 로봇이 실제로 이어서 갈 수 있는 <em>연결성</em>으로 다시 정의했습니다.</li>
+      <li>KT AIVLE School에서는 OCR·Vision·LLM을 증빙 분석과 위험 신호 추출 흐름에 배치한 리스크 관리 플랫폼을 개발했습니다. AI가 최종 판정자가 아니라, 사람이 검토할 수 있는 <em>근거 기반 판단 보조 도구</em>여야 한다는 점을 경험했습니다.</li>
+      <li>이 경험을 바탕으로 석사과정에서는 OpenArm 로봇팔에서 <strong>행동 조건부 미래 표현 공동학습</strong>이 sim-to-real 성공률을 높이는지, 그리고 미래 예측 오차가 체크포인트 선택 지표로 쓰일 수 있는지를 연구하려 합니다.</li>
     </ul>
   </div>
 </section>
@@ -66,14 +66,14 @@
   <h2>Core Experience</h2>
   <div class="grid2">
     <div class="card">
+      <h3 class="h3">Heterogeneous Robot System Integration</h3>
+      <p class="muted">팀장으로 드론·4륜(Husky)·4족(Go2)을 ROS 2·Gazebo에서 하나로 묶었습니다. 577.9 × 481.8 m 도시 환경에서 드론 92.9 km 스캔부터 세 지도 융합까지 <strong>332분 단일 실행, 사람 개입 없이 실패 신호 0건</strong>으로 완주했습니다.</p>
+      <a href="projects.html#agconav">AG-CoNav →</a>
+    </div>
+    <div class="card">
       <h3 class="h3">Evidence-based AI Decision Support</h3>
       <p class="muted">KT AIVLE School 빅프로젝트에서 OCR·Vision·LLM을 실무 흐름에 맞게 배치하고, rule 기반 검증과 AI 보조 판단을 분리했습니다. 이 플랫폼으로 <strong>Big Project 최우수상</strong>을 받았습니다.</p>
       <a href="projects.html#smartchain">SmartChain →</a>
-    </div>
-    <div class="card">
-      <h3 class="h3">Planning-to-Verification Gap</h3>
-      <p class="muted">한국어 명령을 robot task plan으로 바꾸고, scene schema를 기반으로 symbolic·reachability failure를 실행 전에 검출했습니다. robosuite/MuJoCo 시연 데이터 수집과 PyTorch Behavior Cloning까지 구현했습니다.</p>
-      <a href="projects.html#sceneplan">ScenePlan →</a>
     </div>
   </div>
 </section>
@@ -83,8 +83,8 @@
   <div class="card">
     <ul class="timeline">
       <li><span class="when">문제를 먼저 정의합니다</span><span class="what"><span>프로젝트가 "AI 기능 추가"로 흐를 때, 실제 병목이 제출·검증·보완요청·재제출 흐름에 있다고 보고 rule과 AI의 역할을 나눴습니다. 로봇 연구에서도 "모델이 무엇을 할 수 있나"보다 "어떤 조건에서 실패하나"를 먼저 정의합니다.</span></span></li>
-      <li><span class="when">아이디어를 실험 구조로 내립니다</span><span class="what"><span>"LLM이 만든 plan이 실제 장면에서 실패할 수 있다"는 문제를 symbolic/reachability failure로 나누어 구현하고, 데이터 수집 → HDF5 → BC 학습 → 평가 스크립트까지 연결했습니다.</span></span></li>
-      <li><span class="when">전체를 확인하고 정리합니다</span><span class="what"><span>LLM Agent 실험에서 State 공유 구조와 노드 간 입력 인터페이스를 재설계해 파싱 오류를 줄이고, VectorDB 중복 제거와 임베딩 구조 개선으로 내부 테스트 기준 심화 질문 정확도를 높였습니다.</span></span></li>
+      <li><span class="when">기준으로 합의를 만듭니다</span><span class="what"><span>같은 요구사항을 다르게 해석해 결정이 번복되던 문제를 기준 문서와 우선순위 표로 고정하고 파트별 책임자를 지정해 해결했습니다. 말을 잘하는 조율이 아니라 <strong>기준을 세워 반복 논의를 줄이고, 결정이 실행으로 이어지게</strong> 하는 방식으로 팀의 속도를 만듭니다.</span></span></li>
+      <li><span class="when">끝까지 책임집니다</span><span class="what"><span>빅프로젝트 마무리 직전 인프라 담당자의 건강 문제로 배포 공백이 생겼을 때, 이를 제 일로 받아 <strong>Azure 환경에서 직접 배포까지 완료</strong>했습니다. "내 파트 완료"가 아니라 팀 결과물이 실제로 동작하는 상태까지 책임지는 것을 오너십이라고 생각합니다.</span></span></li>
     </ul>
   </div>
 </section>
