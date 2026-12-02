@@ -15,8 +15,8 @@ Velog RSS(`https://v2.velog.io/rss/@lee_project`)는 브라우저에서 직접 �
 GitHub Actions가 **6시간마다** RSS를 받아 `data/posts.json`으로 커밋하고 사이트를 다시 배포합니다.
 바로 반영하려면 Actions → *Sync Velog & Books, Deploy* → **Run workflow**를 누르세요.
 
-- 태그(`#Paper`, `#Project`, `#Troubleshooting`, `#Experiment`, `#Study`, `#etc`)는 글 제목으로 추론하고, 어디에도 안 맞으면 `#etc`입니다.
-- 추론이 틀리면 `data/tag-overrides.json`에 `"제목 일부": "Paper"` 형태로 추가하세요.
+- 태그(`#Review`, `#Study`, `#Project`, `#Troubleshooting`, `#Experiment`, `#etc`)는 글 제목으로 추론하고, 어디에도 안 맞으면 `#etc`입니다.
+- 추론이 틀리면 `data/tag-overrides.json`에 `"제목 일부": "Review"` 형태로 추가하세요.
 
 ## 네이버 블로그 독서 기록 연동 방식
 `scripts/fetch-naver-books.mjs`가 블로그 `sx0123`의 '책읽기' 카테고리 아래 연도 하위 카테고리(`2026년`, `2025년` …)를 읽어 `data/books.json`을 만듭니다.

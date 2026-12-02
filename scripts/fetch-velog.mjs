@@ -12,10 +12,10 @@ const RULES = [
   ["Troubleshooting", /트러블|OOM|에러|오류|디버깅|병목|해결기/i],
   ["Experiment", /실험|벤치마크|benchmark|비교|튜닝/i],
   ["etc", /출시|발표|뉴스|소식|후기/],
-  ["Paper", /논문|paper|리뷰|review|arxiv|Attention Is All|:\s*.+\?\s*$/i],
+  ["Review", /논문|paper|리뷰|review|arxiv|Attention Is All|:\s*.+\?\s*$/i],
   ["Study", /개념|원리|딥다이브|study|공부|정리/i],
 ];
-// data/tag-overrides.json: { "제목에 포함된 문구": "Paper" } — 자동 추론이 틀릴 때 수동 지정
+// data/tag-overrides.json: { "제목에 포함된 문구": "Review" } — 자동 추론이 틀릴 때 수동 지정
 let overrides = {};
 try { overrides = JSON.parse(await readFile(new URL("../data/tag-overrides.json", import.meta.url), "utf8")); } catch {}
 const tagOf = (title) =>

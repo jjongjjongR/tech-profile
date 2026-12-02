@@ -51,7 +51,7 @@ document.querySelectorAll("[data-posts]").forEach(async (box) => {
     };
     if ("filters" in box.dataset) {
       const counts = posts.reduce((m, p) => ((m[p.tag] = (m[p.tag] || 0) + 1), m), {});
-      const order = ["Paper", "Project", "Troubleshooting", "Experiment", "Study", "etc"].filter((t) => counts[t]);
+      const order = ["Review", "Study", "Project", "Troubleshooting", "Experiment", "etc"].filter((t) => counts[t]);
       const bar = el("div", { class: "filters", role: "group", "aria-label": "태그 필터" });
       const mk = (label, tag, n) => {
         const b = el("button", { type: "button", "aria-pressed": String(!tag) }, label, el("span", {}, String(n)));
