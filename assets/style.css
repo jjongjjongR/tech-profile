@@ -326,3 +326,9 @@ section>.card.prose{border-radius:0;border:0;border-top:2px solid var(--line-str
 .links .text-links a{color:var(--muted);font-weight:600;font-size:14.5px;border-bottom:1.5px solid transparent}
 .links .text-links a:hover{color:var(--text);border-color:var(--text);text-decoration:none}
 .src-link svg{color:var(--text)}
+
+/* hero links v3: secondary icon pills */
+.links .mini-links{display:inline-flex;gap:8px;flex-wrap:wrap}
+.links .pill-sm{padding:7px 13px 7px 10px;font-size:13.5px;gap:7px;color:var(--text-2);background:transparent}
+.links .pill-sm:hover{background:var(--surface)}
+.links .pill svg{flex:none}
