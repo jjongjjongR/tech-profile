@@ -303,3 +303,14 @@ section>.card.prose{border-radius:0;border:0;border-top:2px solid var(--line-str
   .toc .toc-label{max-width:none;opacity:1}
 }
 @media print{.toc{display:none}}
+
+/* slim horizontal award strip */
+.stats-slim{grid-template-columns:1fr 1fr;margin-top:44px}
+.stats-slim .stat{display:flex;align-items:center;gap:16px;padding:14px 20px 14px 0}
+.stats-slim .stat+.stat{padding-left:20px}
+.stats-slim .stat b{font-size:20px;white-space:nowrap;letter-spacing:-.02em}
+.stats-slim .txt{display:flex;flex-direction:column;min-width:0}
+.stats-slim .lbl{margin-top:0;font-size:13.5px}
+.stats-slim .sub{margin-top:1px}
+@media (max-width:760px){.stats-slim{grid-template-columns:1fr}.stats-slim .stat+.stat{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+.stats-slim .sub,.stats-slim .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
