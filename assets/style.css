@@ -270,7 +270,7 @@ section>.card.prose{border-radius:0;border:0;border-top:2px solid var(--line-str
 
 /* affiliation line + university logo (rounded square) */
 .hero .affil-line{display:inline-flex;align-items:center;gap:12px}
-.uni-logo{width:40px;height:40px;flex:none;display:block;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:contain}
+.uni-logo{width:40px;height:40px;flex:none;display:block;border-radius:50%;object-fit:contain}
 
 /* ---------- right-side section navigator ---------- */
 .toc{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:20}
