@@ -268,10 +268,9 @@ section>.card.prose{border-radius:0;border:0;border-top:2px solid var(--line-str
 .site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .site-footer a{color:var(--text-2)}
 
-/* affiliation badge with university emblem */
-.hero .affil-line{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:16px;line-height:1}
-.uni-logo{width:30px;height:30px;flex:none;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.15))}
-.uni-mini{width:22px;height:22px;vertical-align:-5px;margin-right:8px}
+/* affiliation line + university logo (rounded square) */
+.hero .affil-line{display:inline-flex;align-items:center;gap:12px}
+.uni-logo{width:40px;height:40px;flex:none;display:block;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:contain}
 
 /* ---------- right-side section navigator ---------- */
 .toc{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:20}
