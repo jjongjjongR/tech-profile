@@ -65,6 +65,7 @@ document.querySelectorAll("[data-posts]").forEach(async (box) => {
     render(null);
     const stamp = document.querySelector("[data-updated]");
     if (stamp && updated) stamp.textContent = fmtDate(updated);
+    window.buildToc?.();
   } catch (e) {
     box.append(el("div", { class: "card empty" }, "글을 불러오지 못했습니다. ", el("a", { href: "https://velog.io/@lee_project/posts" }, "Velog에서 보기 →")));
   }
@@ -98,6 +99,7 @@ document.querySelectorAll("[data-books]").forEach(async (box) => {
       box.append(el("section", { id: `y${y}`, class: "year" },
         el("h2", {}, `${y}`, el("span", { class: "muted" }, ` · ${byYear[y].length}권`)), grid));
     }
+    window.buildToc?.();
   } catch (e) {
     box.append(el("div", { class: "card empty" }, "독서 기록을 불러오지 못했습니다. ", el("a", { href: "https://blog.naver.com/sx0123" }, "블로그에서 보기 →")));
   }
@@ -143,7 +145,79 @@ document.querySelectorAll("[data-etc]").forEach(async (box) => {
               el("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label))) : null))));
       box.append(el("section", { class: "year", id: `y${y}` }, el("h2", {}, y), list));
     }
+    window.buildToc?.();
   } catch (e) {
     box.append(el("div", { class: "card empty" }, "기록을 불러오지 못했습니다."));
   }
 });
+
+
+// ---------------------------------------------------------------
+// 오른쪽 섹션 바로가기 (모든 페이지 공통)
+//  - 번호 섹션(.sec-head), 연도 섹션(.year), 없으면 태그 필터 버튼으로 구성
+// ---------------------------------------------------------------
+window.buildToc = function buildToc() {
+  document.querySelector(".toc")?.remove();
+  const slug = (t) => t.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9가-힣]+/g, "-").replace(/^-|-$/g, "");
+  const items = [];
+  document.querySelectorAll(".sec-head").forEach((h) => {
+    const sec = h.closest("section");
+    const label = h.querySelector("h2").textContent.trim();
+    if (!sec.id) sec.id = slug(label);
+    items.push({ no: h.querySelector(".sec-no")?.textContent.trim() || "", label, target: sec });
+  });
+  document.querySelectorAll("section.year").forEach((sec) => {
+    if (sec.hidden) return;
+    items.push({ no: "", label: sec.querySelector("h2").firstChild.textContent.trim(), target: sec });
+  });
+  if (!items.length) {
+    // Tech Blog: 섹션 대신 태그 필터로 바로가기
+    document.querySelectorAll(".filters button").forEach((b) =>
+      items.push({ no: "", label: b.firstChild.textContent.trim(), button: b }));
+  }
+  if (items.length < 2) return;
+
+  const list = el("ol", { class: "toc-list" });
+  const links = items.map((it) => {
+    const a = el("a", { href: it.target ? `#${it.target.id}` : "#" },
+      it.no ? el("span", { class: "toc-no" }, it.no) : el("span", { class: "toc-dot", "aria-hidden": "true" }),
+      el("span", { class: "toc-label" }, it.label));
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      nav.classList.remove("open");
+      if (it.button) {
+        it.button.click();
+        links.forEach((x) => x.classList.toggle("active", x === a));
+        (document.querySelector(".filters") || document.body).scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      it.target.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", `#${it.target.id}`);
+    });
+    list.append(el("li", {}, a));
+    return a;
+  });
+  const top = el("a", { href: "#", class: "toc-top", "aria-label": "맨 위로" }, "↑");
+  top.addEventListener("click", (e) => { e.preventDefault(); nav.classList.remove("open"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  const toggle = el("button", { type: "button", class: "toc-toggle", "aria-label": "섹션 목록 열기" }, "☰");
+  toggle.addEventListener("click", () => nav.classList.toggle("open"));
+  const nav = el("nav", { class: "toc", "aria-label": "섹션 바로가기" }, toggle, el("div", { class: "toc-panel" }, list, top));
+  document.body.append(nav);
+
+  // 현재 보고 있는 섹션 강조
+  const targets = items.filter((it) => it.target);
+  if (targets.length) {
+    if (items[0].button) links[0].classList.add("active");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const idx = targets.findIndex((it) => it.target === en.target);
+        links.forEach((a, i) => a.classList.toggle("active", i === idx));
+      });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    targets.forEach((it) => io.observe(it.target));
+  } else {
+    links[0].classList.add("active");
+  }
+};
+window.buildToc();

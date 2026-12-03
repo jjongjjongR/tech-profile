@@ -267,6 +267,40 @@ section>.card.prose{border-radius:0;border:0;border-top:2px solid var(--line-str
 .site-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
 .site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .site-footer a{color:var(--text-2)}
-.hero .affil-line{display:inline-flex;align-items:center;gap:10px}
-.uni-logo{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--line);clip-path:circle(48% at 50% 50%)}
-.uni-logo{width:36px;height:36px}
+
+/* affiliation badge with university emblem */
+.hero .affil-line{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:16px;line-height:1}
+.uni-logo{width:30px;height:30px;flex:none;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.15))}
+.uni-mini{width:22px;height:22px;vertical-align:-5px;margin-right:8px}
+
+/* ---------- right-side section navigator ---------- */
+.toc{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:20}
+.toc-toggle{display:none}
+.toc-panel{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:16px;
+  background:color-mix(in srgb,var(--surface) 62%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);
+  backdrop-filter:blur(12px) saturate(1.3);box-shadow:0 18px 40px -26px rgba(0,0,0,.45)}
+.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.toc a{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s}
+.toc a:hover{text-decoration:none;color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
+.toc a.active{color:var(--text);font-weight:700;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.toc-no{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:18px}
+.toc a.active .toc-no{color:var(--accent)}
+.toc-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5;margin:0 6px}
+.toc a.active .toc-dot{background:var(--accent);opacity:1}
+.toc-top{justify-content:center;margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 10px 10px!important;font-size:14px!important}
+/* narrower desktop: numbers only, labels on hover */
+@media (max-width:1280px){
+  .toc{right:12px}
+  .toc .toc-label{max-width:0;overflow:hidden;opacity:0;transition:max-width .25s,opacity .2s}
+  .toc:hover .toc-label{max-width:220px;opacity:1}
+}
+/* mobile: floating toggle button + popover */
+@media (max-width:760px){
+  .toc{top:auto;bottom:18px;right:16px;transform:none}
+  .toc-toggle{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    background:color-mix(in srgb,var(--surface) 75%,transparent);backdrop-filter:blur(12px);color:var(--text);font-size:18px;cursor:pointer;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+  .toc-panel{display:none;position:absolute;right:0;bottom:56px;min-width:210px}
+  .toc.open .toc-panel{display:flex}
+  .toc .toc-label{max-width:none;opacity:1}
+}
+@media print{.toc{display:none}}
