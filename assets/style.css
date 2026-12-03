@@ -267,3 +267,6 @@ section>.card.prose{border-radius:0;border:0;border-top:2px solid var(--line-str
 .site-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
 .site-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .site-footer a{color:var(--text-2)}
+.hero .affil-line{display:inline-flex;align-items:center;gap:10px}
+.uni-logo{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 1px var(--line);clip-path:circle(48% at 50% 50%)}
+.uni-logo{width:36px;height:36px}
