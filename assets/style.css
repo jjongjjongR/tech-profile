@@ -222,3 +222,18 @@ section>h2.h-icon{font-size:15px;color:var(--text)}
 .proj-thumb:hover{transform:translateY(-2px);border-color:var(--accent)}
 .proj-thumb:hover::after{opacity:1}
 @media (max-width:640px){.proj-head{grid-template-columns:1fr}.proj-thumb{width:100%;order:-1}}
+
+/* robotics sub-project cards */
+.project+.project{margin-top:16px}
+.sub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.sub-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sub-grid{grid-template-columns:1fr}}
+.sub-card{display:flex;flex-direction:column;padding:0;overflow:hidden;color:inherit;min-width:0;transition:border-color .15s,transform .15s}
+.sub-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.sub-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line);background:var(--chip)}
+.sub-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sub-body h3{margin:0;font-size:16.5px;line-height:1.4}
+.sub-body p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.sub-body .proj-meta{margin:0;font-size:12.5px}
+.sub-body .chips{margin-top:auto;padding-top:6px}
+.sub-body .chip{font-size:12px;padding:2px 9px}
