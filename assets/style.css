@@ -332,3 +332,4 @@ section>.card.prose{border-radius:0;border:0;border-top:2px solid var(--line-str
 .links .pill-sm{padding:7px 13px 7px 10px;font-size:13.5px;gap:7px;color:var(--text-2);background:transparent}
 .links .pill-sm:hover{background:var(--surface)}
 .links .pill svg{flex:none}
+.links .pill-sm{padding:7px 14px}
