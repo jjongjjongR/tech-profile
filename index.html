@@ -10,6 +10,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -29,24 +31,31 @@
 </header>
 <main class="wrap">
 <div class="hero">
-  <img class="avatar" src="assets/profile.jpg" alt="이종헌 프로필 사진" width="140" height="180">
   <div>
-    <h1>이종헌 <span class="en">Lee Jongheon</span></h1>
+    <h1>이종헌<span class="en">Lee Jongheon</span></h1>
     <p class="affil">M.S. Student, Hanyang University <span class="sep">—</span> <span class="kw">World Model · Agentic AI · VLA</span></p>
     <p class="tagline">AI 서비스에서 LLM·Vision·Agent를 실무 흐름에 맞게 배치하고, 생성된 판단을 근거와 상태로 검증하는 구조를 설계해 왔습니다. 지금은 <strong>행동에 따라 미래 관측이 어떻게 바뀔지 예측하는 World Model</strong>을 로봇 정책 학습에 결합해, 적은 실제 데이터로도 시뮬레이션에서 학습한 정책이 실제 로봇에서 작동하게 만드는 문제에 집중하고 있습니다.</p>
-    <div class="btns">
-      <a class="btn primary" href="https://app.notion.com/p/CV-351c8182fdea8091b04cd48e0f418291" target="_blank" rel="noopener">CV 보기 (Notion)</a>
-      <a class="btn" href="https://github.com/jjongjjongR" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://velog.io/@lee_project/posts" target="_blank" rel="noopener">Velog</a>
-      <a class="btn" href="mailto:whdgjs1012@gmail.com">whdgjs1012@gmail.com</a>
-    </div>
+    <nav class="links" aria-label="외부 링크">
+      <a class="primary" href="https://app.notion.com/p/CV-351c8182fdea8091b04cd48e0f418291" target="_blank" rel="noopener">CV</a>
+      <a href="https://github.com/jjongjjongR" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://velog.io/@lee_project/posts" target="_blank" rel="noopener">Velog</a>
+      <a href="mailto:whdgjs1012@gmail.com">whdgjs1012@gmail.com</a>
+    </nav>
   </div>
+  <img class="avatar" src="assets/profile.jpg" alt="이종헌 프로필 사진" width="220" height="280">
+</div>
+
+<div class="stats" role="list">
+  <div class="stat hl" role="listitem"><b>332<small>분</small></b><span class="lbl">이종 로봇 3대 종단 실행</span><span class="sub">AG-CoNav · 사람 개입 0 · 실패 신호 0건</span></div>
+  <div class="stat" role="listitem"><b>0.126<small>mm</small></b><span class="lbl">스캔-CAD 정합 RMS</span><span class="sub">선체 블록 티칭리스 도장</span></div>
+  <div class="stat" role="listitem"><b>최우수상</b><span class="lbl">KT AIVLE Big Project</span><span class="sub">SmartChain · KT × 고용노동부</span></div>
+  <div class="stat" role="listitem"><b>PAC<small>2026</small></b><span class="lbl">HD현대로보틱스 상</span><span class="sub">Physical AI Challenge</span></div>
 </div>
 
 <section>
-  <h2>Introduction</h2>
-  <div class="card prose">
-    <p><strong>AI와 로봇의 역할을 문제 흐름 안에서 분리하고, 실패 조건을 구조화해 검증 가능한 시스템으로 연결하는 것</strong>이 저의 강점입니다.</p>
+  <div class="sec-head"><span class="sec-no">01</span><h2>Introduction</h2></div>
+<div class="sec-body prose">
+    <p class="lead-quote"><strong>AI와 로봇의 역할을 문제 흐름 안에서 분리하고, 실패 조건을 구조화해 검증 가능한 시스템으로 연결하는 것</strong>이 저의 강점입니다.</p>
     <ul>
       <li><strong>AG-CoNav</strong>에서 드론·4륜·4족 이종 로봇 3대가 공중 사전 매핑 → 로봇별 주행성 지도 분리 → 지상 자율주행 → 지도 융합을 <em>하나의 실행</em>으로 수행하도록 통합했습니다. 가장 크게 배운 것은 <strong>실험에서는 평가 지표가 중요하다</strong>는 점입니다. "좋은 지도"를 위한 평가 지표를 다시 정의해 가는 긴 과정에서, 지표를 바꿀 때마다 설명되지 않던 주행 실패가 하나씩 설명됐습니다.</li>
       <li>KT AIVLE School에서는 OCR·Vision·LLM을 증빙 분석과 위험 신호 추출 흐름에 배치한 리스크 관리 플랫폼을 개발했습니다. AI가 최종 판정자가 아니라, 사람이 검토할 수 있는 <em>근거 기반 판단 보조 도구</em>여야 한다는 점을 경험했습니다.</li>
@@ -54,58 +63,44 @@
   </div>
 </section>
 <section>
-  <h2>Core Experience</h2>
-  <div class="grid2">
-    <div class="card">
-      <h3 class="h3">Heterogeneous Robot System Integration</h3>
-      <p class="muted">팀장으로 드론·4륜(Husky)·4족(Go2)을 ROS 2·Gazebo에서 하나로 묶었습니다. 577.9 × 481.8 m 도시 환경(성동구)에서 드론 92.9 km 스캔부터 세 지도 융합까지 <strong>332분 단일 실행, 사람 개입 없이 실패 신호 0건</strong>으로 완주했습니다.</p>
-      <a href="projects.html#agconav">AG-CoNav →</a>
-    </div>
-    <div class="card">
-      <h3 class="h3">Evidence-based AI Decision Support</h3>
-      <p class="muted">KT AIVLE School 빅프로젝트에서 OCR·Vision·LLM을 실무 흐름에 맞게 배치하고, rule 기반 검증과 AI 보조 판단을 분리했습니다. 이 플랫폼으로 <strong>Big Project 최우수상</strong>을 받았습니다.</p>
-      <a href="projects.html#smartchain">SmartChain →</a>
-    </div>
-  </div>
+  <div class="sec-head"><span class="sec-no">02</span><h2>Core Experience</h2></div>
+<ul class="rows sec-body">
+  <li><span class="when">AG-CoNav<br>2026.07 – 08</span><div class="what"><h3>Heterogeneous Robot System Integration</h3><p>팀장으로 드론·4륜(Husky)·4족(Go2)을 ROS 2·Gazebo에서 하나로 묶었습니다. 577.9 × 481.8 m 도시 환경(성동구)에서 드론 92.9 km 스캔부터 세 지도 융합까지 <strong>332분 단일 실행, 사람 개입 없이 실패 신호 0건</strong>으로 완주했습니다.</p><a class="go" href="projects.html#agconav">프로젝트 보기 →</a></div></li>
+  <li><span class="when">SmartChain<br>2025.12 – 2026.02</span><div class="what"><h3>Evidence-based AI Decision Support</h3><p>KT AIVLE School 빅프로젝트에서 OCR·Vision·LLM을 실무 흐름에 맞게 배치하고, rule 기반 검증과 AI 보조 판단을 분리했습니다. 이 플랫폼으로 <strong>Big Project 최우수상</strong>을 받았습니다.</p><a class="go" href="projects.html#smartchain">프로젝트 보기 →</a></div></li>
+</ul>
 </section>
 
 <section>
-  <h2>How I Work</h2>
-  <div class="card">
-    <ul class="timeline">
+  <div class="sec-head"><span class="sec-no">03</span><h2>How I Work</h2></div>
+<ul class="timeline sec-body">
       <li><span class="when">문제를 먼저 정의합니다</span><span class="what"><span>프로젝트가 "AI 기능 추가"로 흐를 때, 실제 병목이 제출·검증·보완요청·재제출 흐름에 있다고 보고 rule과 AI의 역할을 나눴습니다. 로봇 연구에서도 "모델이 무엇을 할 수 있나"보다 "어떤 조건에서 실패하나"를 먼저 정의합니다.</span></span></li>
       <li><span class="when">기준으로 합의를 만듭니다</span><span class="what"><span>같은 요구사항을 다르게 해석해 결정이 번복되던 문제를 기준 문서와 우선순위 표로 고정하고 파트별 책임자를 지정해 해결했습니다. 말뿐인 조율이 아니라 <strong>기준을 세워 반복 논의를 줄이고, 결정이 실행으로 이어지게</strong> 하는 방식으로 팀의 속도를 만듭니다.</span></span></li>
       <li><span class="when">끝까지 책임집니다</span><span class="what"><span>빅프로젝트 마무리 직전 인프라 담당자의 건강 문제로 배포 공백이 생겼을 때, 이를 제 일로 받아 <strong>Azure 환경에서 직접 배포까지 완료</strong>했습니다. "내 파트 완료"가 아니라 팀 결과물이 실제로 동작하는 상태까지 책임지는 것을 오너십이라고 생각합니다.</span></span></li>
     </ul>
-  </div>
 </section>
 
 <section>
-  <h2 class="h-icon"><img src="assets/icons/graduation.svg" alt="" width="52" height="52">Education &amp; Research</h2>
-  <div class="card">
-    <ul class="timeline">
+  <div class="sec-head"><span class="sec-no">04</span><img src="assets/icons/graduation.svg" alt=""><h2>Education &amp; Research</h2></div>
+<ul class="timeline sec-body">
       <li><span class="when">2027.03 –</span><span class="what"><strong>한양대학교 UNICON LAB · 석사과정</strong><span>입학 예정</span></span></li>
       <li><span class="when">2026.07 – 2027.03</span><span class="what"><strong>한양대학교 UNICON LAB · 연구 인턴</strong><span>여름 인턴 → 학부 인턴</span></span></li>
       <li><span class="when">2025.09 – 2026.03</span><span class="what"><strong>KT AIVLE School</strong><span>AI 개발자 트랙</span></span></li>
       <li><span class="when">2019.03 – 2026.08</span><span class="what"><strong>강남대학교</strong><span>소프트웨어 · 가상현실 복수전공 · GPA 3.89 / 4.5</span></span></li>
     </ul>
-  </div>
 </section>
 
 <section>
-  <h2 class="h-icon"><img src="assets/icons/trophy.svg" alt="" width="52" height="52">Awards &amp; Certificates</h2>
-  <div class="card">
-    <ul class="timeline">
+  <div class="sec-head"><span class="sec-no">05</span><img src="assets/icons/trophy.svg" alt=""><h2>Awards &amp; Certificates</h2></div>
+<ul class="timeline sec-body">
       <li><span class="when">2026.10</span><span class="what"><strong>PAC 2026 (Physical AI Challenge) · HD현대로보틱스 상</strong><span>대구광역시 · 영남일보 · 경북대학교</span></span></li>
       <li><span class="when">2026.03</span><span class="what"><strong>KT AIVLE School Big Project 최우수상</strong><span>KT × 고용노동부 · AI 기반 협력사 리스크 관리 플랫폼 SmartChain</span></span></li>
       <li><span class="when">2025.10</span><span class="what"><strong>AICE Associate 합격 (100 / 100)</strong><span>한국경제신문 · KT</span></span></li>
     </ul>
-  </div>
 </section>
 
 <section>
-  <h2>Tech Stack</h2>
-  <div class="card stack">
+  <div class="sec-head"><span class="sec-no">06</span><h2>Tech Stack</h2></div>
+<div class="stack sec-body">
     <div class="stack-row"><h3>LLM · Agent</h3><ul class="chips"><li class="chip">LangChain</li><li class="chip">LangGraph</li><li class="chip">Chroma VectorDB</li><li class="chip">OpenAI API / Embeddings</li><li class="chip">RAG</li><li class="chip">FastAPI</li></ul></div>
     <div class="stack-row"><h3>Vision · Data</h3><ul class="chips"><li class="chip">Clova OCR</li><li class="chip">YOLO</li><li class="chip">scikit-learn</li><li class="chip">Matplotlib</li></ul></div>
     <div class="stack-row"><h3>Robotics · Sim</h3><ul class="chips"><li class="chip">Python</li><li class="chip">PyTorch</li><li class="chip">MuJoCo</li><li class="chip">robosuite</li><li class="chip">Behavior Cloning</li><li class="chip">HDF5</li><li class="chip">NumPy</li><li class="chip">pytest</li></ul></div>
@@ -114,9 +109,9 @@
 </section>
 
 <section>
-  <h2>Latest Posts</h2>
+  <div class="sec-head"><span class="sec-no">07</span><h2>Latest Posts</h2></div>
   <div data-posts data-limit="3"></div>
-  <p style="margin-top:14px"><a href="blog.html">전체 글 보기 →</a></p>
+  <p style="margin-top:18px;font-weight:600"><a href="blog.html">전체 글 보기 →</a></p>
 </section>
 </main>
 <footer class="site-footer">
